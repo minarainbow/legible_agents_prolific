@@ -33,3 +33,7 @@ textarea { width: 100%; min-height: 48px; font: inherit; padding: 6px 8px; borde
 .nav button, #review { padding: 8px 14px; border: 1px solid #bbb; border-radius: 6px; background: #fafafa; cursor: pointer; }
 .hint { color: #999; font-size: 12px; margin-top: 8px; }
 code { background: #f0f0f0; padding: 1px 4px; border-radius: 4px; }
+.ref.neighbor { padding: 4px 12px; }
+.ref.neighbor summary { cursor: pointer; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #888; }
+.ref.neighbor[open] { padding-bottom: 8px; }
+.ref.neighbor > div { margin-top: 4px; }

@@ -93,6 +93,7 @@
     $("ref").textContent = it.reference;
     $("next").textContent = it.next_reference || "(none: last step)";
     $("answer").textContent = it.answer;
+    $("prevBox").open = false; $("nextBox").open = false;
     const s = state.scores[it.id] || {};
     document.querySelectorAll(".scores button").forEach((b) => b.classList.toggle("sel", String(s.score) === b.dataset.s));
     $("unsure").checked = !!s.unsure;
