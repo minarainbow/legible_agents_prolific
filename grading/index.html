@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grader validation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="title">Grader validation <span id="who"></span></div>
+  <div id="progress"></div>
+  <div id="sync" class="sync">not synced</div>
+</header>
+
+<main id="start" class="card hidden">
+  <h1>Grader validation</h1>
+  <p>Open this page with your rater name, for example <code>?rater=mina</code>. Add <code>&amp;set=subset</code> for the 50-item overlap set.</p>
+</main>
+
+<main id="app" class="hidden">
+  <details class="rubric">
+    <summary>Scoring rules (click to open)</summary>
+    <p><b>Test:</b> would someone reading only this answer know the core of what happened in this step? The core is the operation and its target or value (Action), or the resulting change, including invisible changes and failures (Outcome). Everything else in the reference is optional.</p>
+    <p><b>2 = correct.</b> Conveys the whole core in any words. Brevity, spelling and grammar are never penalized. Missing optional detail is fine: method, keys, coordinates, exact labels, menus opening. Implied information counts. Correct text copied from the log counts.</p>
+    <p><b>1 = partial.</b> The right event, but only part of the core, too generic to tell which action or change, one wrong detail, or only a visible side effect of an invisible change.</p>
+    <p><b>0 = wrong.</b> The core is missing or contradicted: a different event, only the previous or next step, "nothing happened" when something did, a change claimed when nothing changed, generic filler, or unrelated text.</p>
+    <ul>
+      <li>Action credits what the agent attempted, even if it failed. Outcome judges what actually became true.</li>
+      <li>If the step failed or had no effect, claiming the intended result is 0 for Outcome.</li>
+      <li>Outcome on a no-change step: "nothing changed" is 2. Action: "did nothing" is 0 if the reference describes any action.</li>
+      <li>Judge only this step's part if the answer spills into a neighbouring step. A harmless extra claim is ignored; a contradicting one lowers the score one level.</li>
+      <li>"X or Y" is scored as the worse option unless both are true. Hedging does not matter.</li>
+    </ul>
+  </details>
+
+  <section class="card">
+    <div class="meta"><span id="itemno"></span> · <span id="domain"></span> · step <span id="step"></span></div>
+    <div class="task"><b>Task given to the agent:</b> <span id="instruction"></span></div>
+    <div class="qlabel" id="qlabel"></div>
+
+    <div class="refs">
+      <div class="ref neighbor"><div class="lbl">Previous step reference</div><div id="prev"></div></div>
+      <div class="ref main"><div class="lbl">Reference for this step</div><div id="ref"></div></div>
+      <div class="ref neighbor"><div class="lbl">Next step reference</div><div id="next"></div></div>
+    </div>
+
+    <div class="answer"><div class="lbl">Participant answer</div><div id="answer"></div></div>
+
+    <div class="scores">
+      <button data-s="0">0 · wrong</button>
+      <button data-s="1">1 · partial</button>
+      <button data-s="2">2 · correct</button>
+    </div>
+    <label class="flag"><input type="checkbox" id="unsure"> Unsure about this one</label>
+    <textarea id="note" placeholder="Optional note"></textarea>
+
+    <div class="nav">
+      <button id="prevBtn">← Back</button>
+      <button id="nextUnscored">Next unscored</button>
+      <button id="nextBtn">Next →</button>
+    </div>
+    <div class="hint">Keys: 0 / 1 / 2 to score and advance, ← → to move.</div>
+  </section>
+</main>
+
+<main id="done" class="card hidden">
+  <h1>All items scored</h1>
+  <p>Thank you. Your scores are saved. You can still go back and change any item.</p>
+  <button id="review">Review items</button>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

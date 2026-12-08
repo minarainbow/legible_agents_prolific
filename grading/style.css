@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #f6f6f4; color: #1f1f1f; }
+header { position: sticky; top: 0; display: flex; gap: 16px; align-items: center; padding: 10px 20px; background: #fff; border-bottom: 1px solid #ddd; z-index: 2; }
+.title { font-weight: 600; }
+#who { color: #666; font-weight: 400; margin-left: 6px; }
+#progress { flex: 1; color: #444; }
+.sync { font-size: 13px; padding: 2px 8px; border-radius: 10px; background: #eee; }
+.sync.ok { background: #dff3e4; color: #1d6b34; }
+.sync.err { background: #fde2e1; color: #9b1c1c; }
+main { max-width: 900px; margin: 20px auto; padding: 0 16px; }
+.card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 20px 24px; }
+.hidden { display: none; }
+.rubric { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 10px 16px; margin-bottom: 14px; }
+.rubric summary { cursor: pointer; font-weight: 600; }
+.rubric p, .rubric li { font-size: 14px; }
+.meta { color: #777; font-size: 13px; margin-bottom: 8px; }
+.task { margin-bottom: 12px; }
+.qlabel { font-weight: 700; font-size: 17px; margin: 10px 0; }
+.refs { display: grid; gap: 8px; margin-bottom: 14px; }
+.ref { border-radius: 8px; padding: 8px 12px; }
+.ref.neighbor { background: #f3f3f3; color: #666; font-size: 13px; }
+.ref.main { background: #eef4ff; border: 1px solid #c9d9f7; }
+.lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #888; margin-bottom: 2px; }
+.answer { background: #fff8e6; border: 1px solid #f0d998; border-radius: 8px; padding: 10px 12px; font-size: 17px; margin-bottom: 14px; }
+.scores { display: flex; gap: 10px; margin-bottom: 10px; }
+.scores button { flex: 1; padding: 12px; font-size: 16px; border: 1px solid #bbb; border-radius: 8px; background: #fff; cursor: pointer; }
+.scores button.sel[data-s="0"] { background: #fbd5d5; border-color: #c0392b; }
+.scores button.sel[data-s="1"] { background: #fdecc8; border-color: #c98a00; }
+.scores button.sel[data-s="2"] { background: #d4f1dc; border-color: #1d8a45; }
+.flag { display: block; margin: 6px 0; font-size: 14px; }
+textarea { width: 100%; min-height: 48px; font: inherit; padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; }
+.nav { display: flex; gap: 10px; justify-content: space-between; margin-top: 12px; }
+.nav button, #review { padding: 8px 14px; border: 1px solid #bbb; border-radius: 6px; background: #fafafa; cursor: pointer; }
+.hint { color: #999; font-size: 12px; margin-top: 8px; }
+code { background: #f0f0f0; padding: 1px 4px; border-radius: 4px; }
