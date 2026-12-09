@@ -182,7 +182,7 @@
    */
   async function orderTasksForParticipant(tasks, prolificPid, bundleId) {
     const base = (tasks || []).slice();
-    if (!prolificPid || bundleId == null || bundleId === "") return base;
+    if (String(bundleId) === "4" || !prolificPid || bundleId == null || bundleId === "") return base; // DEMO: showcase keeps its order
     const ids = base.map((t) => t.entry_id || t.id);
     const byId = {};
     base.forEach((t) => {
